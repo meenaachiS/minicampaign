@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampaignPro | Performance Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CampaignPro</h1>
+            <p>Elevate your marketing insights with real-time performance tracking.</p>
+        </header>
+
+        <!-- Summary Stats Section -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-label">Total Campaigns</span>
+                <span class="stat-value" id="stat-total">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Avg. CTR</span>
+                <span class="stat-value" id="stat-avg-ctr">0.00%</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Avg. Conv. Rate</span>
+                <span class="stat-value" id="stat-avg-cr">0.00%</span>
+            </div>
+        </section>
+
+        <!-- Tool & Actions Section -->
+        <section class="toolbar">
+            <div class="search-filter">
+                <input type="text" id="searchInput" class="input-field" placeholder="Search campaigns...">
+                <select id="sortSelect" class="input-field">
+                    <option value="newest">Sort: Newest First</option>
+                    <option value="ctr-desc">CTR: High to Low</option>
+                    <option value="cr-desc">Conv. Rate: High to Low</option>
+                    <option value="impressions-desc">Impressions: High to Low</option>
+                </select>
+            </div>
+            <div class="actions">
+                <button id="exportCsvBtn" class="btn btn-outline">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Export CSV
+                </button>
+            </div>
+        </section>
+
+        <!-- Form Section -->
+        <section class="form-card">
+            <h2 style="margin-bottom: 1.5rem; font-size: 1.25rem;">Create New Campaign</h2>
+            <form id="campaignForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Campaign Name</label>
+                        <input type="text" id="campaignName" class="input-field" placeholder="Summer Growth Drive" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Impressions</label>
+                        <input type="number" id="impressions" class="input-field" min="1" placeholder="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Clicks</label>
+                        <input type="number" id="clicks" class="input-field" min="0" placeholder="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Conversions</label>
+                        <input type="number" id="conversions" class="input-field" min="0" placeholder="0" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; height: 3rem;">Add Campaign</button>
+            </form>
+        </section>
+
+        <!-- Campaign Display Section -->
+        <div id="campaignGrid" class="campaign-grid">
+            <!-- Dynamic cards will be injected here -->
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
